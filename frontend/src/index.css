@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #e2e8f0;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-track: #f1f5f9;
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: #0b1120;
+    --bg-surface: #111827;
+    --bg-subtle: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-subtle: #334155;
+    --accent: #60a5fa;
+    --accent-contrast: #0f172a;
+    --scrollbar-thumb: #64748b;
+    --scrollbar-track: #0f172a;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(#f8fafc, #0b1120);
+    --bg-surface: light-dark(#ffffff, #111827);
+    --bg-subtle: light-dark(#f1f5f9, #1e293b);
+    --text-primary: light-dark(#0f172a, #f1f5f9);
+    --text-secondary: light-dark(#475569, #94a3b8);
+    --border-subtle: light-dark(#e2e8f0, #334155);
+    --accent: light-dark(#2563eb, #60a5fa);
+    --accent-contrast: light-dark(#ffffff, #0f172a);
+    --scrollbar-thumb: light-dark(#64748b, #94a3b8);
+    --scrollbar-track: light-dark(#f1f5f9, #0f172a);
+  }
+
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  min-block-size: 100dvh;
+  block-size: 100dvh;
+}
+
+.scroller {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .scroller {
+    scrollbar-width: auto;
+  }
+
+  .scroller::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+
+  .scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+dialog::backdrop {
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
