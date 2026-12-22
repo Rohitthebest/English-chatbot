@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FluentFree — AI English Speaking & Learning Chatbot
 
 A full-stack, 100% free AI English speaking partner built with **React + TypeScript + Tailwind CSS** and **Python FastAPI + SQLite**, powered exclusively by free and local AI models (**Ollama**, **Google Gemini Free Tier**, and **Hugging Face Free Inference**) and free speech engines (**Web Speech API**, **SpeechSynthesis**, optional **local Whisper**, and optional **Piper TTS**).
@@ -163,3 +164,7 @@ npm run build
 - **Zero Paid APIs**: Only Ollama, Google Gemini Free Tier, and Hugging Face Free Inference are implemented.
 - **No Frontend Secrets**: `GEMINI_API_KEY` and `HF_API_TOKEN` are never bundled into or returned to the React frontend. `/api/providers/status` only exposes boolean availability flags.
 - **Automatic Fallback**: When `auto` mode or fallback is enabled, quota errors (HTTP 429), timeouts, or offline local servers automatically fall back along `PROVIDER_FALLBACK_ORDER`.
+=======
+# English-chatbot
+An AI-powered English Speaking Chatbot is an interactive application designed to help users improve their English communication, speaking, listening, vocabulary, grammar, and pronunciation skills.
+>>>>>>> 35cdbac6697e064395a192be1d521992c908cef6
